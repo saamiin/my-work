@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>謝旻 Samin｜個人介紹</title>
+<meta name="description" content="謝旻 Samin，世新大學資訊傳播學系。平面設計、介面設計與 House 舞蹈。">
+<style>
+  :root { --blue:#1ba3dc; --pink:#ff78c8; --lime:#c6ff1a; --ink:#0b0b0b; --paper:#fff; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:64px; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.8 -apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; }
+  img { display:block; width:100%; }
+  a { color:inherit; }
+  a:focus-visible { outline:3px solid var(--pink); outline-offset:3px; }
+  h1,h2,h3,p,ul { margin:0; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav { position:sticky; top:0; z-index:5; background:var(--ink); color:#fff; }
+  nav .wrap { display:flex; gap:24px; overflow-x:auto; }
+  nav a { padding:12px 0; text-decoration:none; font-weight:600; font-size:15px; white-space:nowrap; }
+  nav a:hover { color:var(--lime); }
+
+  .hero { background:var(--blue); overflow:hidden; }
+  .hero .wrap { display:grid; grid-template-columns:1fr 340px; gap:48px; align-items:center; padding-top:72px; padding-bottom:80px; }
+  h1 { font-size:clamp(64px,12vw,136px); line-height:1; font-weight:900; }
+  h1 span { display:block; font-size:clamp(24px,4vw,42px); line-height:1.2; margin-top:16px; }
+  .hero p { font-size:20px; margin-top:24px; max-width:26em; }
+  .mail { display:inline-block; margin-top:28px; padding:10px 20px; background:var(--lime); border:3px solid var(--ink); font-weight:700; text-decoration:none; }
+  .mail:hover { background:var(--pink); }
+  .hero .wrap > div:first-child { position:relative; z-index:1; }
+  .photo { position:relative; }
+  .photo img { position:relative; border:4px solid var(--ink); }
+  .star { position:absolute; background:var(--pink); clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+  .photo .star { width:360px; height:360px; left:-150px; top:-90px; transform:rotate(-14deg); }
+
+  section { padding:80px 0; }
+  h2 { font-size:clamp(34px,5vw,52px); line-height:1.2; font-weight:900; margin-bottom:32px; }
+  h3 { font-size:21px; line-height:1.4; font-weight:800; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .rows { list-style:none; padding:0; }
+  .rows li { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:2px solid var(--ink); font-weight:600; }
+  .rows span { font-weight:400; white-space:nowrap; }
+
+  .grad { position:relative; overflow:hidden; background:var(--pink); border:4px solid var(--ink); padding:56px 40px; margin-bottom:48px; }
+  .grad .star { background:var(--lime); width:300px; height:300px; right:-40px; top:-30px; transform:rotate(12deg); }
+  .grad > :not(.star) { position:relative; max-width:30em; }
+  .grad h3 { font-size:clamp(30px,5vw,48px); font-weight:900; line-height:1.2; margin-bottom:12px; }
+
+  .works { display:grid; grid-template-columns:repeat(2,1fr); gap:40px 32px; }
+  .works img { aspect-ratio:16/9; object-fit:cover; border:3px solid var(--ink); margin-bottom:14px; }
+  .works p { margin-top:4px; }
+  .tool { font-size:15px; color:#444; }
+
+  .contest { background:var(--lime); }
+  .item { display:grid; grid-template-columns:300px 1fr; gap:32px; padding:28px 0; border-top:3px solid var(--ink); }
+  .item img { height:200px; object-fit:cover; border:3px solid var(--ink); }
+  .item p { margin-top:8px; }
+
+  .photos { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:32px; }
+  .photos img { height:240px; object-fit:cover; }
+  .usa { background:var(--blue); }
+  .usa p { max-width:38em; }
+  footer { background:var(--ink); color:#fff; padding:40px 0; }
+
+  @media (max-width:760px) {
+    .hero .wrap,.two,.works,.item { grid-template-columns:1fr; }
+    .hero .wrap { padding-top:48px; padding-bottom:56px; }
+    .photo { max-width:260px; margin-left:auto; }
+    .photo .star { width:240px; height:240px; left:-120px; top:-20px; }
+    section { padding:56px 0; }
+    .grad { padding:40px 24px; }
+    .grad .star { opacity:.6; }
+    .photos { grid-template-columns:1fr 1fr; }
+    .photos img { height:180px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="主選單"><div class="wrap">
+  <a href="#about">關於我</a>
+  <a href="#works">作品</a>
+  <a href="#contest">比賽</a>
+  <a href="#dance">舞蹈</a>
+  <a href="#usa">美國打工</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>謝旻<span>HSIEH MIN (Samin)</span></h1>
+    <p>世新大學資訊傳播學系學生，做平面與介面設計，也跳 House。</p>
+    <a class="mail" href="mailto:saamiinmu@gmail.com">寫信給我</a>
+  </div>
+  <div class="photo"><div class="star"></div><img src="img/me.jpg" alt="謝旻的大頭照"></div>
+</div></header>
+
+<main>
+<section id="about"><div class="wrap">
+  <h2>關於我</h2>
+  <div class="two">
+    <div>
+      <h3>學歷</h3>
+      <ul class="rows">
+        <li>世新大學 資訊傳播學系 <span>2023 至今</span></li>
+        <li>金甌女中 多媒體設計科 <span>2020–2023</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>會的工具與語言</h3>
+      <ul class="rows">
+        <li>設計 <span>Procreate、Figma、Ps、Ai</span></li>
+        <li>剪輯 <span>Premiere Pro</span></li>
+        <li>網頁與程式 <span>HTML、CSS、Python</span></li>
+        <li>語言 <span>中文、英文、韓文 TOPIK 2 級</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="works" style="padding-top:0"><div class="wrap">
+  <h2>作品</h2>
+
+  <!-- ===== 畢業製作：完成後改這一區 ===== -->
+  <article class="grad">
+    <div class="star"></div>
+    <h3>畢業製作</h3>
+    <p>製作中，完成後會放在這裡。</p>
+  </article>
+  <!-- ===== 畢業製作結束 ===== -->
+
+  <div class="works">
+    <article><img src="img/podcast.jpg" alt="Podcast 封面設計" loading="lazy"><h3>Podcast 封面設計</h3><p>為新創自媒體設計的封面 logo</p><p class="tool">Procreate</p></article>
+    <article><img src="img/battle-music.jpg" alt="舞蹈比賽主視覺，唱片主題" loading="lazy"><h3>舞蹈比賽主視覺：唱片</h3><p>為舞蹈比賽活動設計的主視覺</p><p class="tool">Illustrator</p></article>
+    <article><img src="img/battle-easter.jpg" alt="舞蹈比賽主視覺，復活節主題" loading="lazy"><h3>舞蹈比賽主視覺：復活節</h3><p>為舞蹈比賽活動設計的主視覺</p><p class="tool">Procreate</p></article>
+    <article><img src="img/brand-logo.jpg" alt="品牌 logo 應用在服飾配件上" loading="lazy"><h3>品牌 logo</h3><p>為新創小眾品牌設計的 logo</p><p class="tool">Procreate</p></article>
+    <article><img src="img/crew-logo.jpg" alt="兩個舞團的 logo" loading="lazy"><h3>舞團 logo</h3><p>為舞團 Daisuki、charmerco 設計的 logo</p><p class="tool">Procreate</p></article>
+    <article><img src="img/clothing.jpg" alt="服飾網站畫面" loading="lazy"><h3>服飾網站</h3><p>服飾品牌的網頁設計</p><p class="tool">HTML、CSS、Bootstrap</p></article>
+    <article><img src="img/haru.jpg" alt="生活管理 App 畫面" loading="lazy"><h3>生活管理 App</h3><p>給 20–28 歲女性使用，整合日曆、運動等功能。<a href="https://www.figma.com/proto/8ShlV93f9EtYeWmYGeEdTj/Untitled?node-id=47-954" target="_blank" rel="noopener">看 Figma 原型</a></p><p class="tool">Figma</p></article>
+  </div>
+</div></section>
+
+<section id="contest" class="contest"><div class="wrap">
+  <h2>比賽</h2>
+  <article class="item"><img src="img/toilab.jpg" alt="ToiLab 主視覺" loading="lazy"><div><h3>ToiLab</h3><p>用智慧感測與 AI 分析改善公廁的清潔與管理流程，並整合 LINE 官方帳號。我負責企劃發想與提案動畫製作。</p><p><a href="https://drive.google.com/file/d/1FjyWidu9KnAkB3aP7cYpGURcoYNhoMhb/view" target="_blank" rel="noopener">看 ToiLab 提案</a></p></div></article>
+  <article class="item"><img src="img/spendy.jpg" alt="SPENDY 的黑熊插圖" loading="lazy"><div><h3>SPENDY｜2025 技職盃黑客松競賽</h3><p>給 LINE Pay 使用者的記帳工具，截圖後用 OCR 自動辨識金額。我負責專案企劃、介面視覺風格與簡報呈現。</p></div></article>
+  <article class="item"><img src="img/vangogh.jpg" alt="梵谷生平網站首頁" loading="lazy"><div><h3>梵谷生平｜青春設計節網頁設計</h3><p>以梵谷為主題的介紹型網站，包含生平與作品展示。我負責視覺風格統整、內容架構規劃與協作界面設計。</p><p><a href="https://drive.google.com/file/d/1_W-e8M5jOrI4WsPQO1r6dAyGH1jJxba3/view" target="_blank" rel="noopener">看梵谷生平作品</a></p></div></article>
+</div></section>
+
+<section id="dance"><div class="wrap">
+  <h2>舞蹈</h2>
+  <div class="two">
+    <p>我在熱舞社擔任 House 舞風教學，帶學弟妹上課，也負責期初、期末等展演的編舞，並和外聘老師協調課程內容與時程。</p>
+    <ul class="rows">
+      <li>COLLEGE HIGH vol.21 FEMALE <span>全國亞軍</span></li>
+      <li>COLLEGE HIGH vol.20 FEMALE <span>全國四強</span></li>
+      <li>COLLEGE HIGH vol.19 <span>全國四強</span></li>
+      <li>校內比賽新人王 <span>冠軍</span></li>
+    </ul>
+  </div>
+  <div class="photos">
+    <img src="img/dance-1.jpg" alt="舞蹈比賽頒獎合照" loading="lazy">
+    <img src="img/dance-2.jpg" alt="舞台上的演出" loading="lazy">
+    <img src="img/dance-3.jpg" alt="舞蹈比賽團隊合照" loading="lazy">
+    <img src="img/dance-4.jpg" alt="COLLEGE HIGH 合照" loading="lazy">
+  </div>
+</div></section>
+
+<section id="usa" class="usa"><div class="wrap">
+  <h2>2025 美國打工度假</h2>
+  <p>2025 年暑假，我到紐約 Coney Island 的 Luna Park 擔任 Ride Operator，和來自不同國家的同事一起工作。這是我第一次獨自到這麼遠的國家，銀行開戶、證件申請和生活安排都自己處理。工作之外，也去了加拿大、尼加拉瀑布、華盛頓 D.C.、邁阿密和奧蘭多。</p>
+  <div class="photos">
+    <img src="img/usa-1.jpg" alt="在布魯克林大橋上" loading="lazy">
+    <img src="img/usa-2.jpg" alt="在布魯克林街頭，背景是曼哈頓大橋" loading="lazy">
+    <img src="img/usa-3.jpg" alt="在時報廣場" loading="lazy">
+    <img src="img/usa-4.jpg" alt="在尼加拉瀑布" loading="lazy">
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">謝旻 Samin　<a href="mailto:saamiinmu@gmail.com">saamiinmu@gmail.com</a></div></footer>
+</body>
+</html>
