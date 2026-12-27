@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>謝旻 Samin｜個人介紹</title>
 <meta name="description" content="謝旻 Samin，世新大學資訊傳播學系。平面與介面設計、後端開發，也跳 House 和 Locking。">
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root { --blue:#1ba3dc; --pink:#ff78c8; --lime:#c6ff1a; --ink:#0b0b0b; --paper:#fff; }
   * { box-sizing:border-box; }
@@ -91,6 +92,32 @@
   .usa p { max-width:38em; }
   footer { background:var(--ink); color:#fff; padding:40px 0; }
 
+  /* 可愛動畫 */
+  h2::after { content:""; display:inline-block; width:.62em; height:.62em; margin-left:.3em; background:var(--pink); clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); animation:hop 2.4s ease-in-out infinite; }
+  .grad > .star { animation:sway 6s ease-in-out infinite alternate; }
+  .js .pop { opacity:0; }
+  .js .pop.in { opacity:1; animation:pop .6s cubic-bezier(.3,1.5,.5,1) var(--d,0s) backwards; }
+  .works img,.item img,.photos img,.cover img,.photo img { transition:transform .3s cubic-bezier(.3,1.8,.5,1), box-shadow .3s; }
+  .mail,.links a { transition:transform .25s cubic-bezier(.3,1.8,.5,1); }
+  .mail:hover,.links a:hover { transform:rotate(-3deg) scale(1.06); }
+  .mail:active,.links a:active { transform:scale(.94); }
+  @media (hover:hover) {
+    .works article:hover img { transform:rotate(-2deg) scale(1.02); box-shadow:10px 10px 0 var(--pink); }
+    .works article:nth-child(even):hover img { transform:rotate(2deg) scale(1.02); box-shadow:10px 10px 0 var(--lime); }
+    .item:hover img { transform:rotate(-3deg) scale(1.03); box-shadow:8px 8px 0 var(--pink); }
+    .photos img:hover { position:relative; z-index:1; transform:rotate(-3deg) scale(1.08); }
+    .photos img:nth-child(even):hover { transform:rotate(3deg) scale(1.08); }
+    .cover:hover img { transform:rotate(-1.5deg) scale(1.02); }
+    .photo:hover img { transform:rotate(2deg); }
+  }
+  @keyframes hop {
+    0%,55% { transform:translateY(0) rotate(0); }
+    70% { transform:translateY(-.3em) rotate(72deg); }
+    85% { transform:translateY(0) rotate(144deg) scale(1.1,.9); }
+    100% { transform:translateY(0) rotate(144deg); }
+  }
+  @keyframes pop { from { opacity:0; transform:translateY(40px) scale(.9) rotate(-3deg); } }
+
   @media (max-width:760px) {
     .hero .wrap,.two,.works,.item { grid-template-columns:1fr; }
     .hero .wrap { padding-top:48px; padding-bottom:56px; }
@@ -105,7 +132,7 @@
     .photos { grid-template-columns:1fr 1fr; }
     .photos img { height:180px; }
   }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .hero .star { animation:none; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .star,h2::after,.js .pop.in { animation:none !important; } .works img,.item img,.photos img,.cover img,.photo img,.mail,.links a { transition:none; } }
 </style>
 </head>
 <body>
@@ -248,5 +275,43 @@
 </main>
 
 <footer><div class="wrap">謝旻 Samin　<a href="mailto:saamiinmu@gmail.com">saamiinmu@gmail.com</a></div></footer>
+<script>
+(() => {
+  // 捲到時彈出來
+  const items = document.querySelectorAll('.works article, .grad, .item, .photos img');
+  if (!('IntersectionObserver' in window)) {
+    document.documentElement.classList.remove('js');
+  } else {
+    const io = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.05 });
+    items.forEach(el => {
+      const col = [...el.parentNode.children].indexOf(el) % 4;
+      if (!el.matches('.grad, .item')) el.style.setProperty('--d', col * 0.08 + 's');
+      el.classList.add('pop');
+      io.observe(el);
+    });
+  }
+
+  // 點畫面噴星星
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#ff78c8', '#c6ff1a', '#1ba3dc'];
+  addEventListener('click', e => {
+    if (!e.clientX && !e.clientY) return; // 用鍵盤操作時不噴
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement('i');
+      const size = 14 + Math.random() * 16, a = Math.PI * 2 * i / 8 + Math.random() * .5, d = 50 + Math.random() * 60;
+      s.className = 'star';
+      s.style.cssText = `position:fixed;z-index:9;pointer-events:none;width:${size}px;height:${size}px;left:${e.clientX - size / 2}px;top:${e.clientY - size / 2}px;background:${colors[i % 3]}`;
+      document.body.append(s);
+      s.animate([
+        { transform: 'scale(.3)', opacity: 1 },
+        { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(200deg) scale(1)`, opacity: 1, offset: .6 },
+        { transform: `translate(${Math.cos(a) * d * 1.2}px,${Math.sin(a) * d * 1.2 + 30}px) rotate(300deg) scale(0)`, opacity: 0 }
+      ], { duration: 800, easing: 'ease-out' }).onfinish = () => s.remove();
+    }
+  });
+})();
+</script>
 </body>
 </html>
