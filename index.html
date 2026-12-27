@@ -21,7 +21,7 @@
   nav a { padding:12px 0; text-decoration:none; font-weight:600; font-size:15px; white-space:nowrap; }
   nav a:hover { color:var(--lime); }
 
-  .hero { background:var(--blue); overflow:hidden; }
+  .hero { position:relative; background:var(--blue); overflow:hidden; }
   .hero .wrap { display:grid; grid-template-columns:1fr 340px; gap:48px; align-items:center; padding-top:72px; padding-bottom:80px; }
   h1 { font-size:clamp(64px,12vw,136px); line-height:1; font-weight:900; }
   h1 span { display:block; font-size:clamp(24px,4vw,42px); line-height:1.2; margin-top:16px; }
@@ -33,6 +33,21 @@
   .photo img { position:relative; border:4px solid var(--ink); }
   .star { position:absolute; background:var(--pink); clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
   .photo .star { width:360px; height:360px; left:-150px; top:-90px; transform:rotate(-14deg); }
+
+  /* 開頭背景的星星：--s 大小、--r 起始角度、--t 一輪秒數 */
+  .hero .wrap { position:relative; z-index:1; }
+  .sky .star { width:var(--s); height:var(--s); animation:drift var(--t) ease-in-out infinite alternate; }
+  .sky .lime { background:var(--lime); }
+  .sky .white { background:#fff; }
+  .photo .star { animation:sway 7s ease-in-out infinite alternate; }
+  @keyframes drift {
+    from { transform:translate(0,0) rotate(var(--r)); }
+    to { transform:translate(24px,-40px) rotate(calc(var(--r) + 150deg)); }
+  }
+  @keyframes sway {
+    from { transform:rotate(-24deg) scale(.96); }
+    to { transform:rotate(14deg) scale(1.06); }
+  }
 
   section { padding:80px 0; }
   h2 { font-size:clamp(34px,5vw,52px); line-height:1.2; font-weight:900; margin-bottom:32px; }
@@ -81,6 +96,7 @@
     .hero .wrap { padding-top:48px; padding-bottom:56px; }
     .photo { max-width:260px; margin-left:auto; }
     .photo .star { width:240px; height:240px; left:-120px; top:-20px; }
+    .sky .star { width:calc(var(--s) * .7); height:calc(var(--s) * .7); }
     section { padding:56px 0; }
     .grad { padding:24px; gap:24px; grid-template-columns:1fr; }
     .grad .star { width:200px; height:200px; }
@@ -89,7 +105,7 @@
     .photos { grid-template-columns:1fr 1fr; }
     .photos img { height:180px; }
   }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .hero .star { animation:none; } }
 </style>
 </head>
 <body>
@@ -102,7 +118,22 @@
   <a href="#usa">美國打工</a>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero">
+  <div class="sky" aria-hidden="true">
+    <i class="star lime" style="left:3%;top:14%;--s:46px;--r:10deg;--t:6s"></i>
+    <i class="star" style="left:38%;top:9%;--s:64px;--r:-15deg;--t:8s"></i>
+    <i class="star white" style="left:50%;top:22%;--s:26px;--r:20deg;--t:5s"></i>
+    <i class="star lime" style="left:46%;top:62%;--s:58px;--r:-8deg;--t:7s"></i>
+    <i class="star" style="left:28%;top:80%;--s:84px;--r:12deg;--t:9s"></i>
+    <i class="star white" style="left:4%;top:84%;--s:34px;--r:0deg;--t:6s"></i>
+    <i class="star" style="left:94%;top:10%;--s:70px;--r:18deg;--t:8s"></i>
+    <i class="star lime" style="left:95%;top:60%;--s:96px;--r:-20deg;--t:9s"></i>
+    <i class="star white" style="left:60%;top:88%;--s:40px;--r:8deg;--t:5s"></i>
+    <i class="star" style="left:1%;top:50%;--s:30px;--r:25deg;--t:7s"></i>
+    <i class="star lime" style="left:72%;top:4%;--s:30px;--r:0deg;--t:6s"></i>
+    <i class="star white" style="left:91%;top:40%;--s:24px;--r:15deg;--t:5s"></i>
+  </div>
+  <div class="wrap">
   <div>
     <h1>謝旻<span>HSIEH MIN (Samin)</span></h1>
     <p>世新大學資訊傳播學系學生，做設計，也寫後端，還跳 House 和 Locking。</p>
