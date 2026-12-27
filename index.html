@@ -42,9 +42,21 @@
   .rows li { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:2px solid var(--ink); font-weight:600; }
   .rows span { font-weight:400; white-space:nowrap; }
 
-  .grad { position:relative; overflow:hidden; background:var(--pink); border:4px solid var(--ink); padding:56px 40px; margin-bottom:48px; }
-  .grad .star { background:var(--lime); width:300px; height:300px; right:-40px; top:-30px; transform:rotate(12deg); }
-  .grad > :not(.star) { position:relative; max-width:30em; }
+  .grad { position:relative; overflow:hidden; background:var(--pink); border:4px solid var(--ink); padding:40px; margin-bottom:48px; display:grid; grid-template-columns:1.15fr 1fr; gap:40px; align-items:center; }
+  .grad .star { background:var(--lime); width:260px; height:260px; right:-70px; top:-90px; transform:rotate(12deg); }
+  .grad > :not(.star) { position:relative; }
+  .grad .cover img { border:3px solid var(--ink); }
+  .grad .label { font-weight:700; }
+  .duty { grid-column:1/-1; background:#fff; border:3px solid var(--ink); padding:28px 32px; }
+  .duty h4 { margin:0 0 16px; font-size:22px; font-weight:900; line-height:1.3; }
+  .duty ul { list-style:none; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:20px 40px; }
+  .duty li { font-size:16px; line-height:1.7; }
+  .duty strong { display:block; font-size:17px; }
+  .grad .info p + p { margin-top:10px; }
+  .grad .links { display:flex; flex-wrap:wrap; gap:12px; }
+  .grad .info .links { margin-top:20px; }
+  .grad .links a { padding:8px 18px; background:var(--ink); color:#fff; font-weight:700; text-decoration:none; }
+  .grad .links a:hover { background:var(--lime); color:var(--ink); }
   .grad h3 { font-size:clamp(30px,5vw,48px); font-weight:900; line-height:1.2; margin-bottom:12px; }
 
   .works { display:grid; grid-template-columns:repeat(2,1fr); gap:40px 32px; }
@@ -69,8 +81,10 @@
     .photo { max-width:260px; margin-left:auto; }
     .photo .star { width:240px; height:240px; left:-120px; top:-20px; }
     section { padding:56px 0; }
-    .grad { padding:40px 24px; }
-    .grad .star { opacity:.6; }
+    .grad { padding:24px; gap:24px; grid-template-columns:1fr; }
+    .grad .star { width:200px; height:200px; }
+    .duty { padding:20px; }
+    .duty ul { grid-template-columns:1fr; }
     .photos { grid-template-columns:1fr 1fr; }
     .photos img { height:180px; }
   }
@@ -122,11 +136,30 @@
 <section id="works" style="padding-top:0"><div class="wrap">
   <h2>作品</h2>
 
-  <!-- ===== 畢業製作：完成後改這一區 ===== -->
+  <!-- ===== 畢業製作 ===== -->
   <article class="grad">
     <div class="star"></div>
-    <h3>畢業製作</h3>
-    <p>製作中，完成後會放在這裡。</p>
+    <a class="cover" href="https://about.diula.co/" target="_blank" rel="noopener"><img src="img/diula.jpg" alt="DiuLa! 主視覺：東西不見了別擔心"></a>
+    <div class="info">
+      <p class="label">畢業製作</p>
+      <h3>DiuLa!</h3>
+      <p>一站式 AI 遺失物協尋平台。整合警政署、臺北捷運、台灣高鐵與 Threads 的遺失物資訊，一次就能搜尋；上傳照片或文字描述後，AI 會自動辨識並分類物品標籤。</p>
+      <p>我在團隊中擔任開發（Developer），負責後端、資料串接與 AI 分類。</p>
+      <p>2026 年 10 月在世新大學、12 月在松山文創園區展出。</p>
+      <p class="links"><a href="https://about.diula.co/" target="_blank" rel="noopener">看作品介紹</a><a href="https://diula.co/" target="_blank" rel="noopener">使用 DiuLa!</a></p>
+    </div>
+    <div class="duty">
+      <h4>我負責的部分</h4>
+      <ul>
+        <li><strong>API 串接與資料整合</strong>串接警政署、臺北捷運、台灣高鐵的遺失物資料，統一欄位格式後寫入資料庫，用於跨平台一鍵查詢。</li>
+        <li><strong>後端開發</strong>用 Spring Boot、Flask 建置後端 API，負責資料庫與前後端資料串接，並以 Git 和前端組員協作。</li>
+        <li><strong>AI 自動分類</strong>串接 Gemini API 並設計 Prompt，讓 AI 自動分類遺失物。</li>
+        <li><strong>Threads 爬蟲與自動化</strong>開發爬蟲，支援協尋文關鍵字搜尋，並實作匿名代發與刪文的自動化流程。</li>
+        <li><strong>比對邏輯設計</strong>依縣市區與日期範圍（遺失日前 5 日至後 30 日），自動媒合遺失物與拾獲物。</li>
+        <li><strong>證件個資遮蔽</strong>用 HTML5 Canvas 為身分證、健保卡自動打碼，降低上傳拾獲物時的個資外洩風險。</li>
+        <li><strong>通知系統</strong>實作 Gmail 與 LINE 官方帳號推播，媒合後主動提醒，並提供 5 日持續追蹤通知。</li>
+      </ul>
+    </div>
   </article>
   <!-- ===== 畢業製作結束 ===== -->
 
